@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Admin Dashboard – manage language courses, students and records for Language Tutor.">
+<title>Admin Dashboard | Language Tutor</title>
+<link rel="stylesheet" href="../cssFile/globalStyles.css">
+<script src="../jsFile/jsFunctions.js" defer></script>
+</head>
+
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav>
+    <h2>Language Tutor</h2>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html" class="nav-cta">Get Started</a></li>
+    </ul>
+</nav>
+
+
+<!-- ====== ADMIN HEADER ====== -->
+<header class="admin-hero">
+
+    <div class="admin-welcome">
+        <div>
+            <span class="admin-role">🛡️ Administrator Panel</span>
+            <h1>Course Dashboard</h1>
+            <p id="live-time">Loading…</p>
+        </div>
+        <div class="dash-avatar">AD</div>
+    </div>
+
+    <div class="dash-stats">
+
+        <div class="stat-card">
+            <span class="stat-icon">📚</span>
+            <div>
+                <span class="stat-num" id="kpi-courses">0</span>
+                <span class="stat-tag">Total Courses</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">🎓</span>
+            <div>
+                <span class="stat-num" id="kpi-done">0</span>
+                <span class="stat-tag">Active Students</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">⭐</span>
+            <div>
+                <span class="stat-num" id="kpi-hours">0</span>
+                <span class="stat-tag">Completion Rate %</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">💰</span>
+            <div>
+                <span class="stat-num" id="kpi-streak">0</span>
+                <span class="stat-tag">Revenue (K)</span>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ====== CRUD ACTION CARDS ====== -->
+<div class="crud-section">
+
+    <h2>Course Management</h2>
+
+    <div class="crud-grid">
+
+        <div class="crud-card crud-blue" onclick="showToast('Loading all courses…')">
+            <span class="crud-icon">📋</span>
+            <p class="crud-title">View All Courses</p>
+            <p class="crud-desc">Browse and filter all language courses in the database.</p>
+        </div>
+
+        <div class="crud-card crud-green" onclick="openModal('modal-add')">
+            <span class="crud-icon">➕</span>
+            <p class="crud-title">Add New Course</p>
+            <p class="crud-desc">Insert a new language course with tutor, level and pricing.</p>
+        </div>
+
+        <div class="crud-card crud-orange" onclick="showToast('Select a course to update…')">
+            <span class="crud-icon">✏️</span>
+            <p class="crud-title">Update Course</p>
+            <p class="crud-desc">Edit course details, schedule, or tutor assignment.</p>
+        </div>
+
+        <div class="crud-card crud-red" onclick="showToast('Select a course to delete…')">
+            <span class="crud-icon">🗑️</span>
+            <p class="crud-title">Delete Course</p>
+            <p class="crud-desc">Remove a course permanently from the database.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ====== ANALYTICS ====== -->
+<div class="analytics-section">
+
+    <div class="chart-grid">
+
+        <!-- BAR CHART: Students per Language -->
+        <div class="chart-card">
+
+            <p class="chart-title">📊 Students Enrolled by Language</p>
+
+            <div class="bar-chart">
+
+                <div class="bar-col">
+                    <div class="bar-fill bh-english"></div>
+                    <span class="bar-label">🇬🇧 EN</span>
+                </div>
+
+                <div class="bar-col">
+                    <div class="bar-fill bh-arabic"></div>
+                    <span class="bar-label">🇸🇦 AR</span>
+                </div>
+
+                <div class="bar-col">
+                    <div class="bar-fill bh-mandarin"></div>
+                    <span class="bar-label">🇨🇳 ZH</span>
+                </div>
+
+                <div class="bar-col">
+                    <div class="bar-fill bh-french"></div>
+                    <span class="bar-label">🇫🇷 FR</span>
+                </div>
+
+                <div class="bar-col">
+                    <div class="bar-fill bh-spanish"></div>
+                    <span class="bar-label">🇪🇸 ES</span>
+                </div>
+
+                <div class="bar-col">
+                    <div class="bar-fill bh-german"></div>
+                    <span class="bar-label">🇩🇪 DE</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PROGRESS LIST: Completion Rates -->
+        <div class="chart-card">
+
+            <p class="chart-title">🎯 Course Completion Rates</p>
+
+            <ul class="enroll-list">
+
+                <li class="enroll-item">
+                    <div class="enroll-meta">
+                        <span class="enroll-lang">🇬🇧 English – Advanced</span>
+                        <span class="enroll-count">1,240 students · 78%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill-english"></div>
+                    </div>
+                </li>
+
+                <li class="enroll-item">
+                    <div class="enroll-meta">
+                        <span class="enroll-lang">🇸🇦 Arabic – Intermediate</span>
+                        <span class="enroll-count">830 students · 52%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill-arabic"></div>
+                    </div>
+                </li>
+
+                <li class="enroll-item">
+                    <div class="enroll-meta">
+                        <span class="enroll-lang">🇪🇸 Spanish – Beginner</span>
+                        <span class="enroll-count">1,040 students · 65%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill-blue"></div>
+                    </div>
+                </li>
+
+                <li class="enroll-item">
+                    <div class="enroll-meta">
+                        <span class="enroll-lang">🇨🇳 Mandarin – Beginner</span>
+                        <span class="enroll-count">480 students · 30%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill-mandarin"></div>
+                    </div>
+                </li>
+
+                <li class="enroll-item">
+                    <div class="enroll-meta">
+                        <span class="enroll-lang">🇫🇷 French – Beginner</span>
+                        <span class="enroll-count">240 students · 15%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill-french"></div>
+                    </div>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ====== COURSE RECORDS TABLE ====== -->
+<div class="data-section">
+
+    <h3>📁 Course Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Course Name</th>
+                <th>Language</th>
+                <th>Tutor</th>
+                <th>Students</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>001</td>
+                <td>English Advanced</td>
+                <td>🇬🇧 English</td>
+                <td>Ms. Sara Al-Farsi</td>
+                <td>1,240</td>
+                <td>$49/mo</td>
+                <td><span class="status-badge badge-active">Active</span></td>
+                <td>
+                    <button onclick="showToast('Editing course 001…')">Edit</button>
+                </td>
+            </tr>
+            <tr>
+                <td>002</td>
+                <td>Arabic Intermediate</td>
+                <td>🇸🇦 Arabic</td>
+                <td>Mr. Khalid Hassan</td>
+                <td>830</td>
+                <td>$39/mo</td>
+                <td><span class="status-badge badge-active">Active</span></td>
+                <td>
+                    <button onclick="showToast('Editing course 002…')">Edit</button>
+                </td>
+            </tr>
+            <tr>
+                <td>003</td>
+                <td>Mandarin Beginner</td>
+                <td>🇨🇳 Mandarin</td>
+                <td>Ms. Li Wei</td>
+                <td>480</td>
+                <td>$44/mo</td>
+                <td><span class="status-badge badge-pending">Pending</span></td>
+                <td>
+                    <button onclick="showToast('Editing course 003…')">Edit</button>
+                </td>
+            </tr>
+            <tr>
+                <td>004</td>
+                <td>French Beginner</td>
+                <td>🇫🇷 French</td>
+                <td>Mr. Pierre Dupont</td>
+                <td>240</td>
+                <td>$35/mo</td>
+                <td><span class="status-badge badge-active">Active</span></td>
+                <td>
+                    <button onclick="showToast('Editing course 004…')">Edit</button>
+                </td>
+            </tr>
+            <tr>
+                <td>005</td>
+                <td>Spanish Beginner</td>
+                <td>🇪🇸 Spanish</td>
+                <td>Ms. Maria Garcia</td>
+                <td>1,040</td>
+                <td>$39/mo</td>
+                <td><span class="status-badge badge-inactive">Inactive</span></td>
+                <td>
+                    <button onclick="showToast('Editing course 005…')">Edit</button>
+                </td>
+            </tr>
+            <tr>
+                <td>006</td>
+                <td>German Beginner</td>
+                <td>🇩🇪 German</td>
+                <td>Mr. Hans Müller</td>
+                <td>320</td>
+                <td>$42/mo</td>
+                <td><span class="status-badge badge-active">Active</span></td>
+                <td>
+                    <button onclick="showToast('Editing course 006…')">Edit</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- ====== QUICK LINKS ====== -->
+<div class="links-section">
+
+    <h3>🔗 Quick Links</h3>
+
+    <div class="link-grid">
+
+        <div class="link-card" onclick="showToast('Opening Tutor Manager…')">
+            <span class="link-icon">👩‍🏫</span>
+            <p>Manage Tutors</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Opening Student Reports…')">
+            <span class="link-icon">📈</span>
+            <p>Student Reports</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Opening Billing…')">
+            <span class="link-icon">💳</span>
+            <p>Billing</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Opening Schedule…')">
+            <span class="link-icon">📅</span>
+            <p>Schedule</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Opening Settings…')">
+            <span class="link-icon">⚙️</span>
+            <p>Settings</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Opening Notifications…')">
+            <span class="link-icon">🔔</span>
+            <p>Notifications</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Opening Backup…')">
+            <span class="link-icon">💾</span>
+            <p>Backup Data</p>
+        </div>
+
+        <div class="link-card" onclick="showToast('Generating report…')">
+            <span class="link-icon">📤</span>
+            <p>Export Report</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ====== RECENT ACTIVITY ====== -->
+<div class="dash-activity">
+
+    <h3>🕒 Recent Activity</h3>
+
+    <ul class="activity-list">
+
+        <li class="activity-item">
+            <span class="dot dot-green"></span>
+            <div>
+                <p class="activity-text">New course "German Beginner" added by Admin</p>
+                <p class="activity-time">Today, 2:15 PM</p>
+            </div>
+        </li>
+
+        <li class="activity-item">
+            <span class="dot dot-blue"></span>
+            <div>
+                <p class="activity-text">Arabic Intermediate course updated — new tutor assigned</p>
+                <p class="activity-time">Today, 11:40 AM</p>
+            </div>
+        </li>
+
+        <li class="activity-item">
+            <span class="dot dot-yellow"></span>
+            <div>
+                <p class="activity-text">Spanish Beginner set to Inactive pending review</p>
+                <p class="activity-time">Yesterday, 4:00 PM</p>
+            </div>
+        </li>
+
+        <li class="activity-item">
+            <span class="dot dot-green"></span>
+            <div>
+                <p class="activity-text">240 new student enrollments recorded this week</p>
+                <p class="activity-time">10 May, 9:00 AM</p>
+            </div>
+        </li>
+
+        <li class="activity-item">
+            <span class="dot dot-blue"></span>
+            <div>
+                <p class="activity-text">Monthly revenue report exported — $128K total</p>
+                <p class="activity-time">9 May, 5:30 PM</p>
+            </div>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- ====== ADD COURSE MODAL ====== -->
+<div id="modal-add" class="modal-overlay">
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <h3>➕ Add New Course</h3>
+            <button class="modal-close" onclick="closeModal('modal-add')">✕</button>
+        </div>
+
+        <form>
+
+            <div>
+                <label for="course-name">Course Name</label>
+                <input type="text" id="course-name" placeholder="e.g. English Advanced">
+            </div>
+
+            <div>
+                <label for="language">Language</label>
+                <select id="language">
+                    <option value="">Select a language…</option>
+                    <option>English</option>
+                    <option>Arabic</option>
+                    <option>Mandarin Chinese</option>
+                    <option>French</option>
+                    <option>Spanish</option>
+                    <option>German</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="level">Level</label>
+                <select id="level">
+                    <option value="">Select a level…</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="tutor">Tutor Name</label>
+                <input type="text" id="tutor" placeholder="e.g. Ms. Sara Al-Farsi">
+            </div>
+
+            <div>
+                <label for="price">Monthly Price ($)</label>
+                <input type="number" id="price" placeholder="e.g. 49">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('modal-add')">Cancel</button>
+                <button onclick="showToast('Course added successfully! ✅'); closeModal('modal-add')">Save Course</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ====== TOAST ====== -->
+<div id="toast" class="toast">Done!</div>
+
+
+<!-- ====== FOOTER ====== -->
+<footer>
+    <p>© 2026 Language Tutor Website — Admin Dashboard</p>
+</footer>
+
+</body>
+</html>
